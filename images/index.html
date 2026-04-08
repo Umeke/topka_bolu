@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Топқа бөлу</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-blur"></div>
+  <div class="container">
+    <header class="header">
+      <h1 class="header__title">ТОПҚА БӨЛУ</h1>
+    </header>
+
+    <section class="settings">
+      <div class="field">
+        <label for="childCount" class="field__label">Бала саны</label>
+        <input type="number" id="childCount" class="field__input" min="2" max="50" value="12" aria-label="Бала саны">
+      </div>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="showBtn" class="btn btn--primary">Суреттерді шығару</button>
+    </section>
+
+    <div class="cards" id="cards" role="list"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

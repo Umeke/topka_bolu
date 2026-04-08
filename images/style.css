@@ -1,0 +1,297 @@
+/* ===== Variables ===== */
+:root {
+  --bg-base: #0f172a;
+  --gradient-start: #7c3aed;
+  --gradient-end: #06b6d4;
+  --glass-bg: rgba(255, 255, 255, 0.06);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-primary: #f8fafc;
+  --text-muted: #94a3b8;
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.2);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.24);
+  --radius-card: 16px;
+  --radius-btn: 12px;
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ===== Reset & Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  padding: 1rem;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* ===== Background with blur & subtle animation ===== */
+.bg-blur {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(124, 58, 237, 0.35), transparent),
+    radial-gradient(ellipse 60% 40% at 100% 50%, rgba(6, 182, 212, 0.2), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(124, 58, 237, 0.2), transparent);
+  animation: bgShift 12s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0.95; transform: scale(1.02); }
+}
+
+/* ===== Container ===== */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Header: gradient text + animation ===== */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: headerFadeIn 0.8s ease-out;
+}
+
+@keyframes headerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.header__title {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+
+/* ===== Settings: glassmorphism ===== */
+.settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.field__label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.field__input {
+  width: 4.5rem;
+  padding: 0.6rem 0.75rem;
+  font-size: 1rem;
+  font-family: var(--font);
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-btn);
+  text-align: center;
+  transition: border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+  backdrop-filter: blur(12px);
+}
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--gradient-end);
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2);
+}
+
+.field__input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ===== Button: hover scale + shadow ===== */
+.actions {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.btn {
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font);
+  border: none;
+  border-radius: var(--radius-btn);
+  cursor: pointer;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.btn--primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+  box-shadow: 0 4px 20px rgba(124, 58, 237, 0.4);
+}
+
+.btn--primary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.btn--primary:active {
+  transform: scale(0.98);
+}
+
+#showBtn {
+  /* id for JS; class .btn .btn--primary for styles */
+}
+
+/* ===== Cards grid ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity var(--transition-smooth), transform var(--transition-smooth);
+  max-height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+
+.cards.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Card: soft shadow, 16px radius, glass ===== */
+.card {
+  padding: 0.75rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  min-height: 116px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(12px);
+}
+
+.card:hover:not(.revealed) {
+  transform: scale(1.06);
+  box-shadow: var(--shadow-card), 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.card:active:not(.revealed) {
+  transform: scale(0.98);
+}
+
+.card.revealed {
+  cursor: default;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 92px;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.card.revealed img {
+  display: none;
+}
+
+.card .result {
+  display: none;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  user-select: none;
+}
+
+.card.revealed .result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+}
+
+/* ===== Responsive: mobile ===== */
+@media (max-width: 600px) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .header {
+    margin-bottom: 1.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    max-height: calc(100vh - 200px);
+  }
+
+  .card {
+    min-height: 100px;
+    padding: 0.5rem;
+  }
+
+  .card img {
+    height: 80px;
+  }
+
+  .card.revealed .result {
+    min-height: 80px;
+    font-size: 0.95rem;
+  }
+}
+
+/* ===== Responsive: tablet ===== */
+@media (min-width: 601px) and (max-width: 900px) {
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  }
+}
+
+/* ===== Responsive: desktop ===== */
+@media (min-width: 901px) {
+  .container {
+    max-width: 960px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+    gap: 1.25rem;
+  }
+}
